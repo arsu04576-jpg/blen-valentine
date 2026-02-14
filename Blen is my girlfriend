@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eyob ❤️ Blen | Our First Valentine</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(to bottom right, #ff758c, #ff7eb3);
+  text-align: center;
+  color: white;
+  overflow-x: hidden;
+}
+
+.container {
+  padding: 40px 20px;
+}
+
+h1 {
+  font-size: 42px;
+}
+
+p {
+  font-size: 20px;
+  max-width: 700px;
+  margin: auto;
+}
+
+button {
+  margin: 15px;
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background-color: #ff4b5c;
+  color: white;
+}
+
+#noBtn {
+  background-color: white;
+  color: #ff4b5c;
+  position: relative;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.photos {
+  margin-top: 40px;
+}
+
+.photos img {
+  width: 250px;
+  height: 300px;
+  object-fit: cover;
+  margin: 10px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.heart {
+  position: fixed;
+  color: red;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+footer {
+  margin-top: 50px;
+  font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>Happy First Valentine’s Day Blen ❤️</h1>
+
+  <p>
+    Blen, this is our first Valentine together.
+    I never imagined someone could make me this happy.
+    You changed my world in the most beautiful way.
+  </p>
+
+  <h2>From Eyob ❤️</h2>
+
+  <h2>Will you be my forever Valentine? 💕</h2>
+
+  <button id="yesBtn" onclick="yesClicked()">Yes ❤️</button>
+  <button id="noBtn" onmouseover="moveButton()">No 😅</button>
+
+  <div id="message"></div>
+
+  <!-- Photo Section -->
+  <div class="photos">
+    <h2>Our Beautiful Memories 📸</h2>
+    <img src="photo1.jpg" alt="Memory 1">
+    <img src="photo2.jpg" alt="Memory 2">
+    <img src="photo3.jpg" alt="Memory 3">
+  </div>
+
+  <footer>
+    Made with endless love by Eyob ❤️
+  </footer>
+</div>
+
+<script>
+function yesClicked() {
+  document.getElementById("message").innerHTML =
+    "<h2>Yay Blen!!! ❤️ I love you more than words can say 💕</h2>";
+  createHearts();
+}
+
+function moveButton() {
+  var button = document.getElementById("noBtn");
+  var x = Math.random() * (window.innerWidth - 100);
+  var y = Math.random() * (window.innerHeight - 50);
+  button.style.position = "absolute";
+  button.style.left = x + "px";
+  button.style.top = y + "px";
+}
+
+function createHearts() {
+  setInterval(function() {
+    var heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+      heart.remove();
+    }, 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
